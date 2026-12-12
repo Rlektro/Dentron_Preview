@@ -1,0 +1,160 @@
+<Dp:DentronWindow x:Class="Dentron.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:Dentron"
+        xmlns:Dp="clr-namespace:Dentron.Ui;assembly=Dentron.Ui"
+        xmlns:workspace="clr-namespace:Dentron.Workspace"
+        xmlns:navigation="clr-namespace:Dentron.Navigation"
+        xmlns:orders="clr-namespace:Dentron.Orders"
+        xmlns:sidebar="clr-namespace:Dentron.Sidebar"
+        mc:Ignorable="d"
+        Icon="/Assets/Dentron.ico"
+        Foreground="{DynamicResource DentronUi.Text}"
+        UseLayoutRounding="True"
+        SnapsToDevicePixels="True"
+        Title="MainWindow" WindowStartupLocation="CenterScreen" ResizeMode="CanResize" WindowState="Maximized" MinHeight="450" MinWidth="800" CaptionHeight="34" CaptionButtonWidth="47"
+        Background="{DynamicResource DentronUi.Background.Shade2}">
+    <Dp:TitleBar.Icon>
+        <Image Source="/Assets/Dentron.png"
+           Width="25" Height="25" Margin="0,5,0,0" />
+    </Dp:TitleBar.Icon>
+    <Dp:TitleBar.Header>
+        <TextBlock Text="Dentron"/>
+    </Dp:TitleBar.Header>
+    <Dp:TitleBar.RightContent>
+        <StackPanel Orientation="Horizontal" Margin="8,4,16,4" VerticalAlignment="Center"
+                    DataContext="{Binding DataContext, RelativeSource={RelativeSource AncestorType=Dp:DentronWindow}}">
+            <StackPanel.Resources>
+                <Style x:Key="PanelButton" TargetType="Button">
+                    <Setter Property="Foreground" Value="{DynamicResource DentronUi.Text}"/>
+                    <Setter Property="Background" Value="{Binding Foreground, RelativeSource={RelativeSource Self}}"/>
+                    <Setter Property="Width" Value="27"/>
+                    <Setter Property="Height" Value="26"/>
+                    <Setter Property="Margin" Value="2,0"/>
+                    <Setter Property="Template">
+                        <Setter.Value>
+                            <ControlTemplate TargetType="Button">
+                                <Border x:Name="Surface" Background="Transparent" CornerRadius="4">
+                                    <Grid Width="16" Height="16" Opacity="0.75">
+                                        <Rectangle Stroke="{TemplateBinding Foreground}" RadiusX="2" RadiusY="2"/>
+                                        <Border x:Name="Pane" HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}"
+                                                Margin="1" Width="5" BorderThickness="1,0"
+                                                Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding Foreground}"/>
+                                    </Grid>
+                                </Border>
+                                <ControlTemplate.Triggers>
+                                    <Trigger Property="IsMouseOver" Value="True">
+                                        <Setter TargetName="Surface" Property="Background" Value="{DynamicResource DentronUi.Background.Shade3}"/>
+                                    </Trigger>
+                                    <Trigger Property="IsEnabled" Value="False">
+                                        <Setter TargetName="Surface" Property="Opacity" Value="0.35"/>
+                                    </Trigger>
+                                </ControlTemplate.Triggers>
+                            </ControlTemplate>
+                        </Setter.Value>
+                    </Setter>
+                </Style>
+            </StackPanel.Resources>
+            <ToggleButton IsChecked="{Binding IsDarkTheme, Mode=OneWay}" Command="{Binding ToggleThemeCommand}"
+                          Style="{StaticResource DentronUi.ThemeSwitch}" Margin="0,0,5,0"
+                          AutomationProperties.Name="Тёмная тема"/>
+            <Button HorizontalContentAlignment="Left" Command="{Binding ToggleSidebarCommand}"
+                    ToolTip="Показать или скрыть навигацию" AutomationProperties.Name="Боковая навигация">
+                <Button.Style>
+                    <Style TargetType="Button" BasedOn="{StaticResource PanelButton}">
+                        <Style.Triggers>
+                            <DataTrigger Binding="{Binding IsSidebarVisible}" Value="False">
+                                <Setter Property="Background" Value="Transparent"/>
+                            </DataTrigger>
+                        </Style.Triggers>
+                    </Style>
+                </Button.Style>
+            </Button>
+            <Button HorizontalContentAlignment="Right" DataContext="{Binding Workspace.ActiveOrders}"
+                    Command="{Binding ToggleContextCommand}" AutomationProperties.Name="Сведения о наряде"
+                    ToolTipService.ShowOnDisabled="True">
+                <Button.Style>
+                    <Style TargetType="Button" BasedOn="{StaticResource PanelButton}">
+                        <Setter Property="ToolTip" Value="Показать или скрыть сведения о наряде"/>
+                        <Style.Triggers>
+                            <DataTrigger Binding="{Binding Context, FallbackValue={x:Null}}" Value="{x:Null}">
+                                <Setter Property="Background" Value="Transparent"/>
+                            </DataTrigger>
+                            <DataTrigger Binding="{Binding SelectedOrder, FallbackValue={x:Null}}" Value="{x:Null}">
+                                <Setter Property="IsEnabled" Value="False"/>
+                                <Setter Property="ToolTip" Value="Выберите наряд в таблице"/>
+                            </DataTrigger>
+                        </Style.Triggers>
+                    </Style>
+                </Button.Style>
+            </Button>
+        </StackPanel>
+    </Dp:TitleBar.RightContent>
+    <Grid>
+        <Border Margin="8,2,8,8"   BorderThickness="1" CornerRadius="6" >
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="220">
+                        <ColumnDefinition.Style>
+                            <Style TargetType="ColumnDefinition">
+                                <Setter Property="MinWidth" Value="160"/>
+                                <Setter Property="MaxWidth" Value="400"/>
+
+                                <Style.Triggers>
+                                    <DataTrigger Binding="{Binding IsSidebarVisible}"
+                                 Value="False">
+                                        <Setter Property="MinWidth" Value="0"/>
+                                        <Setter Property="MaxWidth" Value="0"/>
+                                    </DataTrigger>
+                                </Style.Triggers>
+                            </Style>
+                        </ColumnDefinition.Style>
+                    </ColumnDefinition>
+                    <ColumnDefinition Width="6"/>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+                <Border Grid.Column="0" Grid.ColumnSpan="2"
+                        Background="{DynamicResource DentronUi.Background.Shade1}"
+                        BorderBrush="{DynamicResource DentronUi.Border.Subtle}"
+                        BorderThickness="1" CornerRadius="6"/>
+                <navigation:ActivityBarView Grid.Column="0"/>
+
+                <sidebar:SidebarView Grid.Column="1" Visibility="{Binding IsSidebarVisible,
+                                     Converter={StaticResource BooleanToVisibilityConverter}}"/>
+                <GridSplitter Grid.Column="2"
+              Style="{StaticResource VerticalGridSplitterStyle}"
+              Visibility="{Binding IsSidebarVisible,
+                           Converter={StaticResource BooleanToVisibilityConverter}}"/>
+                <Border Grid.Column="3"
+                        Background="{DynamicResource DentronUi.Background.Shade1}"
+                        BorderBrush="{DynamicResource DentronUi.Border.Subtle}"
+                        BorderThickness="1" CornerRadius="6">
+                    <Grid>
+                        <workspace:WorkspaceView DataContext="{Binding Workspace}"/>
+                    </Grid>
+                </Border>
+                <ContentControl Grid.Column="4" Content="{Binding Workspace.ActiveOrders.Context}"
+                                VerticalContentAlignment="Stretch">
+                    <ContentControl.Style>
+                        <Style TargetType="ContentControl">
+                            <Style.Triggers>
+                                <Trigger Property="Content" Value="{x:Null}">
+                                    <Setter Property="Visibility" Value="Collapsed"/>
+                                </Trigger>
+                            </Style.Triggers>
+                        </Style>
+                    </ContentControl.Style>
+                    <ContentControl.ContentTemplate>
+                        <DataTemplate>
+                            <orders:OrderContextView/>
+                        </DataTemplate>
+                    </ContentControl.ContentTemplate>
+                </ContentControl>
+            </Grid>
+        </Border>
+    </Grid>
+</Dp:DentronWindow>

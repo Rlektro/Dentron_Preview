@@ -1,0 +1,44 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+
+    <Color x:Key="DentronUi.Color.Text">#EDF1F6</Color>
+    <SolidColorBrush x:Key="DentronUi.Text" Color="{StaticResource DentronUi.Color.Text}" />
+    <SolidColorBrush x:Key="DentronUi.Text.Disabled" Color="#9EAAB9" />
+    <SolidColorBrush x:Key="DentronUi.Text.Pressed" Color="#FFFFFF" />
+    <SolidColorBrush x:Key="DentronUi.Text.Accent" Color="#FFFFFF" />
+    <SolidColorBrush x:Key="DentronUi.Text.Accent.Disabled" Color="#B8C5D2" />
+    <SolidColorBrush x:Key="DentronUi.Text.Accent.Pressed" Color="#FFFFFF" />
+    <SolidColorBrush x:Key="DentronUi.Background" Color="#171B21" />
+    <Color x:Key="DentronUi.Color.Background.Shade1">#20252D</Color>
+    <SolidColorBrush x:Key="DentronUi.Background.Shade1" Color="{StaticResource DentronUi.Color.Background.Shade1}" />
+    <Color x:Key="DentronUi.Color.Background.Shade2">#181D24</Color>
+    <SolidColorBrush x:Key="DentronUi.Background.Shade2" Color="{StaticResource DentronUi.Color.Background.Shade2}" />
+    <Color x:Key="DentronUi.Color.Background.Shade3">#2B323D</Color>
+    <SolidColorBrush x:Key="DentronUi.Background.Shade3" Color="{StaticResource DentronUi.Color.Background.Shade3}" />
+    <Color x:Key="DentronUi.Color.Background.Shade4">#394451</Color>
+    <SolidColorBrush x:Key="DentronUi.Background.Shade4" Color="{StaticResource DentronUi.Color.Background.Shade4}" />
+    <Color x:Key="DentronUi.Color.Border.Subtle">#39414D</Color>
+    <SolidColorBrush x:Key="DentronUi.Border.Subtle" Color="{StaticResource DentronUi.Color.Border.Subtle}" />
+    <SolidColorBrush x:Key="DentronUi.Select.Background.Checked" Color="#324957" />
+    <SolidColorBrush x:Key="DentronUi.Select.Shade1" Color="#B2BECC" />
+    <SolidColorBrush x:Key="DentronUi.Select.Shade2" Color="#D6DEE8" />
+    <SolidColorBrush x:Key="DentronUi.Select.Shade3" Color="#FFFFFF" />
+
+
+    <SolidColorBrush x:Key="DentronUi.Primary" Color="#B49B70" />
+    <SolidColorBrush x:Key="DentronUi.Secondary" Color="#88726B" />
+    <Color x:Key="DentronUi.Color.Accent">#187875</Color>
+    <SolidColorBrush x:Key="DentronUi.Accent" Color="{StaticResource DentronUi.Color.Accent}" />
+
+    <SolidColorBrush x:Key="DentronUi.Primary.Hover" Color="#A38B60" />
+    <SolidColorBrush x:Key="DentronUi.Secondary.Hover" Color="#756159" />
+    <SolidColorBrush x:Key="DentronUi.Accent.Hover" Color="#208682" />
+
+    <SolidColorBrush x:Key="DentronUi.Primary.Pressed" Color="#87714C" />
+    <SolidColorBrush x:Key="DentronUi.Secondary.Pressed" Color="#64524C" />
+    <SolidColorBrush x:Key="DentronUi.Accent.Pressed" Color="#116460" />
+    <SolidColorBrush x:Key="DentronUi.Error" Color="#FF9696" />
+    <SolidColorBrush x:Key="DentronUi.FieldBorder" Color="#495462" />
+    <SolidColorBrush x:Key="DentronUi.Focus" Color="#5FD3C8" />
+    <SolidColorBrush x:Key="DentronUi.Selection" Color="#284847" />
+</ResourceDictionary>

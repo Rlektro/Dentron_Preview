@@ -1,0 +1,601 @@
+﻿<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:ad="clr-namespace:AvalonDock;assembly=AvalonDock"
+                    xmlns:adControls="clr-namespace:AvalonDock.Controls;assembly=AvalonDock"
+                    xmlns:adConv="clr-namespace:AvalonDock.Converters;assembly=AvalonDock"
+                    xmlns:adProps="clr-namespace:AvalonDock.Properties;assembly=AvalonDock">
+
+    <ResourceDictionary.MergedDictionaries>
+        <ResourceDictionary Source="/AvalonDock.Themes.Expression;component/LightTheme.xaml" />
+    </ResourceDictionary.MergedDictionaries>
+
+    <SolidColorBrush x:Key="AvalonDock_Expression_BaseColor1" Color="{DynamicResource DentronUi.Color.Background.Shade2}" />
+    <SolidColorBrush x:Key="AvalonDock_Expression_BaseColor2" Color="{DynamicResource DentronUi.Color.Text}" />
+    <SolidColorBrush x:Key="AvalonDock_Expression_BaseColor3" Color="{DynamicResource DentronUi.Color.Text}" />
+    <SolidColorBrush x:Key="AvalonDock_Expression_BaseColor4" Color="{DynamicResource DentronUi.Color.Background.Shade3}" />
+    <SolidColorBrush x:Key="AvalonDock_Expression_BaseColor5" Color="{DynamicResource DentronUi.Color.Background.Shade4}" />
+    <SolidColorBrush x:Key="AvalonDock_Expression_BaseColor8" Color="{DynamicResource DentronUi.Color.Background.Shade1}" />
+    <SolidColorBrush x:Key="AvalonDock_Expression_BaseColor9" Color="{DynamicResource DentronUi.Color.Border.Subtle}" />
+    <SolidColorBrush x:Key="AvalonDock_Expression_BaseColor10" Color="{DynamicResource DentronUi.Color.Background.Shade1}" />
+    <SolidColorBrush x:Key="AvalonDock_Expression_BaseColor13" Color="{DynamicResource DentronUi.Color.Border.Subtle}" />
+    <SolidColorBrush x:Key="AvalonDock_Expression_NavigatorWindowListBoxItemHoverFill" Color="{DynamicResource DentronUi.Color.Background.Shade2}" />
+    <SolidColorBrush x:Key="AvalonDock_Expression_NavigatorWindowListBoxItemSelectedFill" Color="{DynamicResource DentronUi.Color.Background.Shade4}" />
+    <SolidColorBrush x:Key="AvalonDock_Expression_NavigatorWindowListBoxItemSelectedHoverFill" Color="{DynamicResource DentronUi.Color.Background.Shade4}" />
+    <SolidColorBrush x:Key="AvalonDock_Expression_NavigatorWindowListBoxItemSelectedInactiveFill" Color="{DynamicResource DentronUi.Color.Background.Shade3}" />
+
+    <SolidColorBrush x:Key="DentronDock.PreviewFillBrush" Color="{DynamicResource DentronUi.Color.Accent}" Opacity="0.20" />
+    <SolidColorBrush x:Key="DentronDock.OverlayBackingBrush" Color="{DynamicResource DentronUi.Color.Background.Shade2}" Opacity="0.95" />
+
+    <Style x:Key="DentronDockTabCloseButtonStyle" TargetType="Button">
+        <Setter Property="Background" Value="Transparent" />
+        <Setter Property="BorderThickness" Value="0" />
+        <Setter Property="Width" Value="18" />
+        <Setter Property="Height" Value="18" />
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="Button">
+                    <Border x:Name="Bd" Background="{TemplateBinding Background}" CornerRadius="4">
+                        <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center" />
+                    </Border>
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="IsMouseOver" Value="True">
+                            <Setter TargetName="Bd" Property="Background" Value="{DynamicResource DentronUi.Background.Shade3}" />
+                        </Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <Style TargetType="{x:Type adControls:LayoutDocumentTabItem}">
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="{x:Type adControls:LayoutDocumentTabItem}">
+                    <adControls:DropDownControlArea DropDownContextMenu="{Binding Root.Manager.DocumentContextMenu}"
+                                                    DropDownContextMenuDataContext="{Binding LayoutItem, RelativeSource={RelativeSource TemplatedParent}}">
+                        <Border Padding="0,1,0,1"
+                                Background="{TemplateBinding Background}"
+                                BorderBrush="{TemplateBinding BorderBrush}"
+                                BorderThickness="{TemplateBinding BorderThickness}">
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="Auto" />
+                                </Grid.ColumnDefinitions>
+                                <Border Grid.ColumnSpan="2" Background="Transparent" />
+                                <ContentPresenter VerticalAlignment="Center"
+                                                  Content="{Binding Model, RelativeSource={RelativeSource TemplatedParent}}"
+                                                  ContentTemplate="{Binding DocumentHeaderTemplate, Mode=OneWay, RelativeSource={RelativeSource AncestorType={x:Type ad:DockingManager}}}"
+                                                  ContentTemplateSelector="{Binding DocumentHeaderTemplateSelector, Mode=OneWay, RelativeSource={RelativeSource AncestorType={x:Type ad:DockingManager}}}" />
+                                <Button x:Name="DocumentCloseButton"
+                                        Grid.Column="1"
+                                        Margin="6,0,-2,0"
+                                        VerticalAlignment="Center"
+                                        Visibility="Hidden"
+                                        Style="{StaticResource DentronDockTabCloseButtonStyle}"
+                                        ToolTip="{x:Static adProps:Resources.Document_Close}"
+                                        Command="{Binding Path=LayoutItem.CloseCommand, RelativeSource={RelativeSource TemplatedParent}}">
+                                    <Path Width="8"
+                                          Height="8"
+                                          Stretch="Uniform"
+                                          Stroke="{DynamicResource DentronUi.Text}"
+                                          StrokeThickness="1.3"
+                                          StrokeStartLineCap="Round"
+                                          StrokeEndLineCap="Round"
+                                          Data="M1,1 L9,9 M9,1 L1,9" />
+                                </Button>
+                            </Grid>
+                        </Border>
+                    </adControls:DropDownControlArea>
+                    <ControlTemplate.Triggers>
+                        <DataTrigger Binding="{Binding Path=IsSelected}" Value="True">
+                            <Setter TargetName="DocumentCloseButton" Property="Visibility" Value="Visible" />
+                        </DataTrigger>
+                        <Trigger Property="IsMouseOver" Value="True">
+                            <Setter TargetName="DocumentCloseButton" Property="Visibility" Value="Visible" />
+                        </Trigger>
+                        <DataTrigger Binding="{Binding Path=CanClose}" Value="False">
+                            <Setter TargetName="DocumentCloseButton" Property="Visibility" Value="Collapsed" />
+                        </DataTrigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <Style x:Key="DentronDocumentPaneControlStyle" TargetType="{x:Type adControls:LayoutDocumentPaneControl}">
+        <Setter Property="Background" Value="{DynamicResource DentronUi.Background.Shade1}" />
+        <Setter Property="BorderBrush" Value="{DynamicResource DentronUi.Border.Subtle}" />
+        <Setter Property="BorderThickness" Value="1" />
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="{x:Type adControls:LayoutDocumentPaneControl}">
+                    <Grid ClipToBounds="True" SnapsToDevicePixels="True" KeyboardNavigation.TabNavigation="Local">
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto" />
+                            <RowDefinition Height="*" />
+                        </Grid.RowDefinitions>
+                        <Border Grid.RowSpan="2" Background="Transparent" />
+                        <Border Grid.Row="0" CornerRadius="5,5,0,0" Background="{DynamicResource DentronUi.Background.Shade3}"/>
+                        <Grid Grid.Row="0" Panel.ZIndex="1" >
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="Auto" />
+                            </Grid.ColumnDefinitions>
+                            <adControls:DocumentPaneTabPanel x:Name="HeaderPanel"
+                                                             Grid.Column="0"
+                                                             IsItemsHost="True"
+                                                             FlowDirection="LeftToRight"
+                                                             Margin="4,4,4,0"
+                                                             KeyboardNavigation.TabIndex="1" />
+                            <adControls:DropDownButton x:Name="MenuDropDownButton"
+                                                       Grid.Column="1"
+                                                       Margin="2,2,4,0"
+                                                       VerticalAlignment="Center"
+                                                       Focusable="False">
+                                <adControls:DropDownButton.DropDownContextMenu>
+                                    <adControls:ContextMenuEx
+                                            ItemsSource="{Binding Model.ChildrenSorted,
+                                        RelativeSource={RelativeSource TemplatedParent}}">
+                                        <adControls:ContextMenuEx.ItemContainerStyle>
+                                            <Style TargetType="{x:Type adControls:MenuItemEx}">
+                                                <Setter Property="HorizontalContentAlignment" Value="Left" />
+                                                <Setter Property="VerticalContentAlignment" Value="Center" />
+                                                <Setter Property="HeaderTemplate" Value="{Binding Root.Manager.DocumentPaneMenuItemHeaderTemplate}" />
+                                                <Setter Property="HeaderTemplateSelector" Value="{Binding Root.Manager.DocumentPaneMenuItemHeaderTemplateSelector}" />
+                                                <Setter Property="IconTemplate" Value="{Binding Root.Manager.IconContentTemplate}" />
+                                                <Setter Property="IconTemplateSelector" Value="{Binding Root.Manager.IconContentTemplateSelector}" />
+                                                <Setter Property="Command" Value="{Binding Path=., Converter={adConv:ActivateCommandLayoutItemFromLayoutModelConverter}}" />
+                                            </Style>
+                                        </adControls:ContextMenuEx.ItemContainerStyle>
+                                    </adControls:ContextMenuEx>
+                                </adControls:DropDownButton.DropDownContextMenu>
+                                <adControls:DropDownButton.Style>
+                                    <Style TargetType="ToggleButton">
+                                        <Setter Property="Background" Value="Transparent" />
+                                        <Setter Property="BorderThickness" Value="0" />
+                                        <Setter Property="Width" Value="22" />
+                                        <Setter Property="Height" Value="22" />
+                                        <Setter Property="Template">
+                                            <Setter.Value>
+                                                <ControlTemplate TargetType="ToggleButton">
+                                                    <Border x:Name="Bd" Background="{TemplateBinding Background}" CornerRadius="4">
+                                                        <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center" />
+                                                    </Border>
+                                                    <ControlTemplate.Triggers>
+                                                        <Trigger Property="IsMouseOver" Value="True">
+                                                            <Setter TargetName="Bd" Property="Background" Value="{DynamicResource DentronUi.Background.Shade3}" />
+                                                        </Trigger>
+                                                        <Trigger Property="IsChecked" Value="True">
+                                                            <Setter TargetName="Bd" Property="Background" Value="{DynamicResource DentronUi.Background.Shade3}" />
+                                                        </Trigger>
+                                                    </ControlTemplate.Triggers>
+                                                </ControlTemplate>
+                                            </Setter.Value>
+                                        </Setter>
+                                    </Style>
+                                </adControls:DropDownButton.Style>
+                                <Path Width="9"
+                                      Height="6"
+                                      Stretch="Uniform"
+                                      Stroke="{DynamicResource DentronUi.Text}"
+                                      StrokeThickness="1.5"
+                                      StrokeStartLineCap="Round"
+                                      StrokeEndLineCap="Round"
+                                      StrokeLineJoin="Round"
+                                      Data="M1,1 L5,5 L9,1" />
+                            </adControls:DropDownButton>
+                        </Grid>
+                        <Border x:Name="ContentPanel"
+                                Grid.Row="1"
+                                Background="{TemplateBinding Background}"
+                                BorderBrush="{TemplateBinding BorderBrush}"
+                                BorderThickness="{TemplateBinding BorderThickness}"
+                                CornerRadius="4"
+                                Padding="0"
+                                KeyboardNavigation.TabIndex="2"
+                                KeyboardNavigation.TabNavigation="Cycle"
+                                KeyboardNavigation.DirectionalNavigation="Contained">
+                            <ContentPresenter x:Name="PART_SelectedContentHost"
+                                              ContentSource="SelectedContent"
+                                              Margin="0"
+                                              SnapsToDevicePixels="{TemplateBinding SnapsToDevicePixels}" />
+                        </Border>
+                    </Grid>
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="IsEnabled" Value="False">
+                            <Setter Property="Foreground" Value="{DynamicResource DentronUi.Text.Disabled}" />
+                        </Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+        <Setter Property="ItemContainerStyle">
+            <Setter.Value>
+                <Style TargetType="TabItem">
+                    <Setter Property="Background" Value="{DynamicResource DentronUi.Background.Shade3}" />
+                    <Setter Property="BorderBrush" Value="Transparent" />
+                    <Setter Property="BorderThickness" Value="1,1,1,0" />
+                    <Setter Property="Foreground" Value="{DynamicResource DentronUi.Text}" />
+                    <Setter Property="IsSelected" Value="{Binding IsSelected, Mode=TwoWay}" />
+                    <Setter Property="ToolTip" Value="{Binding ToolTip}" />
+                    <Setter Property="Padding" Value="10,4,8,4" />
+                    <Setter Property="Margin" Value="0,2,2,0" />
+                    <Setter Property="Template">
+                        <Setter.Value>
+                            <ControlTemplate TargetType="TabItem">
+                                <Grid SnapsToDevicePixels="True">
+                                    <Border x:Name="Bd"
+                Background="{TemplateBinding Background}"
+                BorderBrush="{TemplateBinding BorderBrush}"
+                BorderThickness="{TemplateBinding BorderThickness}"
+                Padding="{TemplateBinding Padding}"
+                CornerRadius="5,5,0,0">
+                                        <ContentPresenter x:Name="Content"
+                              ContentSource="Header"
+                              RecognizesAccessKey="True"
+                              HorizontalAlignment="Stretch"
+                              VerticalAlignment="Center"
+                              SnapsToDevicePixels="{TemplateBinding SnapsToDevicePixels}" />
+                                    </Border>
+                                </Grid>
+                                <ControlTemplate.Triggers>
+                                    <MultiTrigger>
+                                        <MultiTrigger.Conditions>
+                                            <Condition Property="IsMouseOver" Value="True" />
+                                            <Condition Property="IsSelected" Value="False" />
+                                        </MultiTrigger.Conditions>
+                                        <Setter Property="Background" Value="{DynamicResource DentronUi.Background.Shade4}" />
+                                    </MultiTrigger>
+                                    <Trigger Property="IsSelected" Value="True">
+                                        <Setter Property="Panel.ZIndex" Value="1" />
+                                        <Setter Property="Background" Value="{DynamicResource DentronUi.Background.Shade1}" />
+                                        <Setter Property="BorderBrush" Value="{DynamicResource DentronUi.Border.Subtle}" />
+                                        <Setter Property="Margin" Value="-1,0,1,-1" />
+                                        <Setter TargetName="Content" Property="Margin" Value="0,0,0,1" />
+                                    </Trigger>
+                                    <Trigger Property="IsEnabled" Value="False">
+                                        <Setter Property="Foreground" Value="{DynamicResource DentronUi.Text.Disabled}" />
+                                    </Trigger>
+                                </ControlTemplate.Triggers>
+                            </ControlTemplate>
+                        </Setter.Value>
+                    </Setter>
+                </Style>
+            </Setter.Value>
+        </Setter>
+        <Setter Property="ItemTemplate">
+            <Setter.Value>
+                <DataTemplate>
+                    <adControls:LayoutDocumentTabItem Model="{Binding}" />
+                </DataTemplate>
+            </Setter.Value>
+        </Setter>
+        <Setter Property="ContentTemplate">
+            <Setter.Value>
+                <DataTemplate>
+                    <adControls:LayoutDocumentControl Model="{Binding}" />
+                </DataTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <Style TargetType="{x:Type ad:DockingManager}" BasedOn="{StaticResource {x:Type ad:DockingManager}}">
+        <Setter Property="Background" Value="Transparent" />
+        <Setter Property="DocumentPaneControlStyle" Value="{StaticResource DentronDocumentPaneControlStyle}" />
+    </Style>
+
+    <Style x:Key="FloatingCaptionButton" TargetType="Button" BasedOn="{StaticResource DentronDockTabCloseButtonStyle}">
+        <Setter Property="Width" Value="28" />
+        <Setter Property="Height" Value="20" />
+        <Setter Property="Focusable" Value="False" />
+        <Setter Property="WindowChrome.IsHitTestVisibleInChrome" Value="True" />
+        <Setter Property="Foreground" Value="{DynamicResource DentronUi.Text}" />
+    </Style>
+
+    <Style TargetType="{x:Type adControls:LayoutDocumentFloatingWindowControl}"
+           BasedOn="{StaticResource {x:Type adControls:LayoutDocumentFloatingWindowControl}}">
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="{x:Type adControls:LayoutDocumentFloatingWindowControl}">
+                    <Border x:Name="WindowBorder" Background="{DynamicResource DentronUi.Background.Shade1}"
+                            BorderBrush="{DynamicResource DentronUi.Border.Subtle}" BorderThickness="1">
+                        <Grid Margin="3">
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="22" />
+                                <RowDefinition Height="*" />
+                            </Grid.RowDefinitions>
+                            <DockPanel x:Name="Header" Margin="2,0">
+                                <Button DockPanel.Dock="Right" x:Name="PART_PinClose" Style="{StaticResource FloatingCaptionButton}"
+                                        ToolTip="Закрыть" Command="{Binding CloseWindowCommand, RelativeSource={RelativeSource TemplatedParent}}"
+                                        Visibility="{Binding IsEnabled, RelativeSource={RelativeSource Self}, Converter={adConv:BoolToVisibilityConverter}}">
+                                    <Path Stroke="{DynamicResource DentronUi.Text}" StrokeThickness="0.9"
+                                          Stretch="Uniform" Width="12" Height="12" Data="M2,14 L14,2 M2,2 L14,14" />
+                                </Button>
+                                <Button DockPanel.Dock="Right" x:Name="PART_PinMaximize" Style="{StaticResource FloatingCaptionButton}"
+                                        ToolTip="Развернуть" Command="{x:Static SystemCommands.MaximizeWindowCommand}"
+                                        CommandParameter="{Binding RelativeSource={RelativeSource TemplatedParent}}">
+                                    <Rectangle Width="11" Height="11" RadiusX="2" RadiusY="2"
+                                               Stroke="{DynamicResource DentronUi.Text}" StrokeThickness="0.9" />
+                                </Button>
+                                <Button DockPanel.Dock="Right" x:Name="PART_PinRestore" Style="{StaticResource FloatingCaptionButton}"
+                                        ToolTip="Восстановить" Command="{x:Static SystemCommands.RestoreWindowCommand}"
+                                        CommandParameter="{Binding RelativeSource={RelativeSource TemplatedParent}}" Visibility="Collapsed">
+                                    <Path Stroke="{DynamicResource DentronUi.Text}" StrokeThickness="0.9" Stretch="Uniform" Width="12" Height="12"
+                                          Data="M4.5,5.5 H9.5 A1,1 0 0 1 10.5,6.5 V11.5 A1,1 0 0 1 9.5,12.5 H4.5
+                                                A1,1 0 0 1 3.5,11.5 V6.5 A1,1 0 0 1 4.5,5.5 Z M5.63,4 A1,1 0 0 1 6.5,3.5
+                                                H10 A2.5,2.5 0 0 1 12.5,6 V9.5 A1,1 0 0 1 12,10.37" />
+                                </Button>
+                                <ContentPresenter VerticalAlignment="Center"
+                                    Content="{Binding Model.SinglePane.SelectedContent, RelativeSource={RelativeSource TemplatedParent}}"
+                                    ContentTemplate="{Binding Model.Root.Manager.DocumentTitleTemplate, RelativeSource={RelativeSource TemplatedParent}}"
+                                    ContentTemplateSelector="{Binding Model.Root.Manager.DocumentTitleTemplateSelector, RelativeSource={RelativeSource TemplatedParent}}" />
+                            </DockPanel>
+                            <ContentPresenter Grid.Row="1" Content="{TemplateBinding Content}" />
+                        </Grid>
+                    </Border>
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="WindowState" Value="Maximized">
+                            <Setter TargetName="WindowBorder" Property="Padding" Value="3" />
+                            <Setter TargetName="PART_PinMaximize" Property="Visibility" Value="Collapsed" />
+                            <Setter TargetName="PART_PinRestore" Property="Visibility" Value="Visible" />
+                        </Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <Style TargetType="{x:Type adControls:OverlayWindow}">
+        <Style.Resources>
+            <Style x:Key="OverlayButtonStyle" TargetType="ContentControl">
+                <Setter Property="Width" Value="40" />
+                <Setter Property="Height" Value="40" />
+                <Setter Property="Margin" Value="2" />
+                <Setter Property="HorizontalContentAlignment" Value="Stretch" />
+                <Setter Property="VerticalContentAlignment" Value="Stretch" />
+                <Setter Property="Template">
+                    <Setter.Value>
+                        <ControlTemplate TargetType="ContentControl">
+                            <Border CornerRadius="7"
+                                    Background="{DynamicResource DentronUi.Background}"
+                                    BorderBrush="{DynamicResource DentronUi.Accent}"
+                                    BorderThickness="1.3">
+                                <ContentPresenter Margin="6" />
+                            </Border>
+                        </ControlTemplate>
+                    </Setter.Value>
+                </Setter>
+            </Style>
+
+            <DataTemplate x:Key="GlyphLeftAnchor">
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="4*" />
+                        <ColumnDefinition Width="4*" />
+                    </Grid.ColumnDefinitions>
+                    <Border Grid.Column="0" Background="{DynamicResource DentronUi.Accent}" CornerRadius="2,0,0,2" />
+                    <Border Grid.ColumnSpan="2" BorderBrush="{DynamicResource DentronUi.Text}" BorderThickness="1.2" CornerRadius="2" />
+                    <Path Grid.Column="1" Data="M4,1 L0,4 L4,7 Z" Fill="{DynamicResource DentronUi.Text}" HorizontalAlignment="Center" VerticalAlignment="Center" />
+                </Grid>
+            </DataTemplate>
+
+            <DataTemplate x:Key="GlyphRightAnchor">
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="4*" />
+                        <ColumnDefinition Width="4*" />
+                    </Grid.ColumnDefinitions>
+                    <Border Grid.Column="1" Background="{DynamicResource DentronUi.Accent}" CornerRadius="0,2,2,0" />
+                    <Border Grid.ColumnSpan="2" BorderBrush="{DynamicResource DentronUi.Text}" BorderThickness="1.2" CornerRadius="2" />
+                    <Path Grid.Column="0" Data="M0,1 L4,4 L0,7 Z" Fill="{DynamicResource DentronUi.Text}" HorizontalAlignment="Center" VerticalAlignment="Center" />
+                </Grid>
+            </DataTemplate>
+
+            <DataTemplate x:Key="GlyphTopAnchor">
+                <Grid>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="4*" />
+                        <RowDefinition Height="4*" />
+                    </Grid.RowDefinitions>
+                    <Border Grid.Row="0" Background="{DynamicResource DentronUi.Accent}" CornerRadius="2,2,0,0" />
+                    <Border Grid.RowSpan="2" BorderBrush="{DynamicResource DentronUi.Text}" BorderThickness="1.2" CornerRadius="2" />
+                    <Path Grid.Row="1" Data="M1,4 L4,0 L7,4 Z" Fill="{DynamicResource DentronUi.Text}" HorizontalAlignment="Center" VerticalAlignment="Center" />
+                </Grid>
+            </DataTemplate>
+
+            <DataTemplate x:Key="GlyphBottomAnchor">
+                <Grid>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="4*" />
+                        <RowDefinition Height="4*" />
+                    </Grid.RowDefinitions>
+                    <Border Grid.Row="1" Background="{DynamicResource DentronUi.Accent}" CornerRadius="0,0,2,2" />
+                    <Border Grid.RowSpan="2" BorderBrush="{DynamicResource DentronUi.Text}" BorderThickness="1.2" CornerRadius="2" />
+                    <Path Grid.Row="0" Data="M1,0 L4,4 L7,0 Z" Fill="{DynamicResource DentronUi.Text}" HorizontalAlignment="Center" VerticalAlignment="Center" />
+                </Grid>
+            </DataTemplate>
+
+            <DataTemplate x:Key="GlyphDocTop">
+                <Grid>
+                    <Border BorderBrush="{DynamicResource DentronUi.Accent}" BorderThickness="1.4,4.5,1.4,1.4" CornerRadius="2" />
+                    <Line X1="2" Y1="13" X2="24" Y2="13" Stroke="{DynamicResource DentronUi.Text}" StrokeThickness="1.1" StrokeDashArray="2 1.5" />
+                </Grid>
+            </DataTemplate>
+
+            <DataTemplate x:Key="GlyphDocBottom">
+                <Grid>
+                    <Border BorderBrush="{DynamicResource DentronUi.Accent}" BorderThickness="1.4,4.5,1.4,1.4" CornerRadius="2" />
+                    <Line X1="2" Y1="15" X2="24" Y2="15" Stroke="{DynamicResource DentronUi.Text}" StrokeThickness="1.1" StrokeDashArray="2 1.5" />
+                </Grid>
+            </DataTemplate>
+
+            <DataTemplate x:Key="GlyphDocLeft">
+                <Grid>
+                    <Border BorderBrush="{DynamicResource DentronUi.Accent}" BorderThickness="1.4,4.5,1.4,1.4" CornerRadius="2" />
+                    <Line X1="12" Y1="5" X2="12" Y2="24" Stroke="{DynamicResource DentronUi.Text}" StrokeThickness="1.1" StrokeDashArray="2 1.5" />
+                </Grid>
+            </DataTemplate>
+
+            <DataTemplate x:Key="GlyphDocRight">
+                <Grid>
+                    <Border BorderBrush="{DynamicResource DentronUi.Accent}" BorderThickness="1.4,4.5,1.4,1.4" CornerRadius="2" />
+                    <Line X1="14" Y1="5" X2="14" Y2="24" Stroke="{DynamicResource DentronUi.Text}" StrokeThickness="1.1" StrokeDashArray="2 1.5" />
+                </Grid>
+            </DataTemplate>
+
+            <DataTemplate x:Key="GlyphDocInto">
+                <Border BorderBrush="{DynamicResource DentronUi.Accent}" BorderThickness="1.4,5,1.4,1.4" CornerRadius="2" />
+            </DataTemplate>
+
+            <Geometry x:Key="RoundedCrossSmall">M 44,8 A 8,8 0 0 1 52,0 L 80,0 A 8,8 0 0 1 88,8 L 88,36 A 8,8 0 0 0 96,44 L 124,44 A 8,8 0 0 1 132,52 L 132,80 A 8,8 0 0 1 124,88 L 96,88 A 8,8 0 0 0 88,96 L 88,124 A 8,8 0 0 1 80,132 L 52,132 A 8,8 0 0 1 44,124 L 44,96 A 8,8 0 0 0 36,88 L 8,88 A 8,8 0 0 1 0,80 L 0,52 A 8,8 0 0 1 8,44 L 36,44 A 8,8 0 0 0 44,36 Z</Geometry>
+            <Geometry x:Key="RoundedCrossLarge">M 88,8 A 8,8 0 0 1 96,0 L 124,0 A 8,8 0 0 1 132,8 L 132,80 A 8,8 0 0 0 140,88 L 212,88 A 8,8 0 0 1 220,96 L 220,124 A 8,8 0 0 1 212,132 L 140,132 A 8,8 0 0 0 132,140 L 132,212 A 8,8 0 0 1 124,220 L 96,220 A 8,8 0 0 1 88,212 L 88,140 A 8,8 0 0 0 80,132 L 8,132 A 8,8 0 0 1 0,124 L 0,96 A 8,8 0 0 1 8,88 L 80,88 A 8,8 0 0 0 88,80 Z</Geometry>
+        </Style.Resources>
+        <Setter Property="UseLayoutRounding" Value="True" />
+        <Setter Property="Background" Value="Transparent" />
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="{x:Type adControls:OverlayWindow}">
+                    <Canvas x:Name="PART_DropTargetsContainer">
+                        <Path x:Name="PART_PreviewBox"
+                              Fill="{StaticResource DentronDock.PreviewFillBrush}"
+                              Stroke="{DynamicResource DentronUi.Accent}"
+                              StrokeThickness="1.5" />
+
+                        <Grid x:Name="PART_DockingManagerDropTargets">
+                            <ContentControl x:Name="PART_DockingManagerDropTargetLeft"
+                                            Style="{StaticResource OverlayButtonStyle}"
+                                            ContentTemplate="{StaticResource GlyphLeftAnchor}"
+                                            Margin="12"
+                                            HorizontalAlignment="Left"
+                                            VerticalAlignment="Center" />
+                            <ContentControl x:Name="PART_DockingManagerDropTargetRight"
+                                            Style="{StaticResource OverlayButtonStyle}"
+                                            ContentTemplate="{StaticResource GlyphRightAnchor}"
+                                            Margin="12"
+                                            HorizontalAlignment="Right"
+                                            VerticalAlignment="Center" />
+                            <ContentControl x:Name="PART_DockingManagerDropTargetTop"
+                                            Style="{StaticResource OverlayButtonStyle}"
+                                            ContentTemplate="{StaticResource GlyphTopAnchor}"
+                                            Margin="12"
+                                            HorizontalAlignment="Center"
+                                            VerticalAlignment="Top" />
+                            <ContentControl x:Name="PART_DockingManagerDropTargetBottom"
+                                            Style="{StaticResource OverlayButtonStyle}"
+                                            ContentTemplate="{StaticResource GlyphBottomAnchor}"
+                                            Margin="12"
+                                            HorizontalAlignment="Center"
+                                            VerticalAlignment="Bottom" />
+                        </Grid>
+
+                        <Grid x:Name="PART_AnchorablePaneDropTargets">
+                            <Grid HorizontalAlignment="Center" VerticalAlignment="Center">
+                                <Path Width="132"
+                                      Height="132"
+                                      Data="{StaticResource RoundedCrossSmall}"
+                                      Fill="{StaticResource DentronDock.OverlayBackingBrush}"
+                                      Stroke="{DynamicResource DentronUi.Border.Subtle}"
+                                      StrokeThickness="1" />
+                                <Grid HorizontalAlignment="Center" VerticalAlignment="Center">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="Auto" />
+                                        <ColumnDefinition Width="Auto" />
+                                        <ColumnDefinition Width="Auto" />
+                                    </Grid.ColumnDefinitions>
+                                    <Grid.RowDefinitions>
+                                        <RowDefinition Height="Auto" />
+                                        <RowDefinition Height="Auto" />
+                                        <RowDefinition Height="Auto" />
+                                    </Grid.RowDefinitions>
+                                    <ContentControl x:Name="PART_AnchorablePaneDropTargetTop" Grid.Row="0" Grid.Column="1" Style="{StaticResource OverlayButtonStyle}" ContentTemplate="{StaticResource GlyphTopAnchor}" />
+                                    <ContentControl x:Name="PART_AnchorablePaneDropTargetRight" Grid.Row="1" Grid.Column="2" Style="{StaticResource OverlayButtonStyle}" ContentTemplate="{StaticResource GlyphRightAnchor}" />
+                                    <ContentControl x:Name="PART_AnchorablePaneDropTargetBottom" Grid.Row="2" Grid.Column="1" Style="{StaticResource OverlayButtonStyle}" ContentTemplate="{StaticResource GlyphBottomAnchor}" />
+                                    <ContentControl x:Name="PART_AnchorablePaneDropTargetLeft" Grid.Row="1" Grid.Column="0" Style="{StaticResource OverlayButtonStyle}" ContentTemplate="{StaticResource GlyphLeftAnchor}" />
+                                    <ContentControl x:Name="PART_AnchorablePaneDropTargetInto" Grid.Row="1" Grid.Column="1" Style="{StaticResource OverlayButtonStyle}" ContentTemplate="{StaticResource GlyphDocInto}" />
+                                </Grid>
+                            </Grid>
+                        </Grid>
+
+                        <Grid x:Name="PART_DocumentPaneDropTargets">
+                            <Grid HorizontalAlignment="Center" VerticalAlignment="Center">
+                                <Path x:Name="DocumentCross" Width="132"
+                                      Height="132"
+                                      Data="{StaticResource RoundedCrossSmall}"
+                                      Fill="{StaticResource DentronDock.OverlayBackingBrush}"
+                                      Stroke="{DynamicResource DentronUi.Border.Subtle}"
+                                      StrokeThickness="1" />
+                                <Grid HorizontalAlignment="Center" VerticalAlignment="Center">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="Auto" />
+                                        <ColumnDefinition Width="Auto" />
+                                        <ColumnDefinition Width="Auto" />
+                                    </Grid.ColumnDefinitions>
+                                    <Grid.RowDefinitions>
+                                        <RowDefinition Height="Auto" />
+                                        <RowDefinition Height="Auto" />
+                                        <RowDefinition Height="Auto" />
+                                    </Grid.RowDefinitions>
+                                    <ContentControl x:Name="PART_DocumentPaneDropTargetTop" Grid.Row="0" Grid.Column="1" Style="{StaticResource OverlayButtonStyle}" ContentTemplate="{StaticResource GlyphDocTop}" />
+                                    <ContentControl x:Name="PART_DocumentPaneDropTargetRight" Grid.Row="1" Grid.Column="2" Style="{StaticResource OverlayButtonStyle}" ContentTemplate="{StaticResource GlyphDocRight}" />
+                                    <ContentControl x:Name="PART_DocumentPaneDropTargetBottom" Grid.Row="2" Grid.Column="1" Style="{StaticResource OverlayButtonStyle}" ContentTemplate="{StaticResource GlyphDocBottom}" />
+                                    <ContentControl x:Name="PART_DocumentPaneDropTargetLeft" Grid.Row="1" Grid.Column="0" Style="{StaticResource OverlayButtonStyle}" ContentTemplate="{StaticResource GlyphDocLeft}" />
+                                    <ContentControl x:Name="PART_DocumentPaneDropTargetInto" Grid.Row="1" Grid.Column="1" Style="{StaticResource OverlayButtonStyle}" ContentTemplate="{StaticResource GlyphDocInto}" />
+                                </Grid>
+                            </Grid>
+                        </Grid>
+
+                        <Grid x:Name="PART_DocumentPaneFullDropTargets">
+                            <Grid HorizontalAlignment="Center" VerticalAlignment="Center">
+                                <Path Width="220"
+                                      Height="220"
+                                      Data="{StaticResource RoundedCrossLarge}"
+                                      Fill="{StaticResource DentronDock.OverlayBackingBrush}"
+                                      Stroke="{DynamicResource DentronUi.Border.Subtle}"
+                                      StrokeThickness="1" />
+                                <Grid HorizontalAlignment="Center" VerticalAlignment="Center">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="Auto" />
+                                        <ColumnDefinition Width="Auto" />
+                                        <ColumnDefinition Width="Auto" />
+                                        <ColumnDefinition Width="Auto" />
+                                        <ColumnDefinition Width="Auto" />
+                                    </Grid.ColumnDefinitions>
+                                    <Grid.RowDefinitions>
+                                        <RowDefinition Height="Auto" />
+                                        <RowDefinition Height="Auto" />
+                                        <RowDefinition Height="Auto" />
+                                        <RowDefinition Height="Auto" />
+                                        <RowDefinition Height="Auto" />
+                                    </Grid.RowDefinitions>
+                                    <ContentControl x:Name="PART_DocumentPaneDropTargetTopAsAnchorablePane" Grid.Row="0" Grid.Column="2" Style="{StaticResource OverlayButtonStyle}" ContentTemplate="{StaticResource GlyphTopAnchor}" />
+                                    <ContentControl x:Name="PART_DocumentPaneDropTargetRightAsAnchorablePane" Grid.Row="2" Grid.Column="4" Style="{StaticResource OverlayButtonStyle}" ContentTemplate="{StaticResource GlyphRightAnchor}" />
+                                    <ContentControl x:Name="PART_DocumentPaneDropTargetBottomAsAnchorablePane" Grid.Row="4" Grid.Column="2" Style="{StaticResource OverlayButtonStyle}" ContentTemplate="{StaticResource GlyphBottomAnchor}" />
+                                    <ContentControl x:Name="PART_DocumentPaneDropTargetLeftAsAnchorablePane" Grid.Row="2" Grid.Column="0" Style="{StaticResource OverlayButtonStyle}" ContentTemplate="{StaticResource GlyphLeftAnchor}" />
+                                    <ContentControl x:Name="PART_DocumentPaneFullDropTargetTop" Grid.Row="1" Grid.Column="2" Style="{StaticResource OverlayButtonStyle}" ContentTemplate="{StaticResource GlyphDocTop}" />
+                                    <ContentControl x:Name="PART_DocumentPaneFullDropTargetRight" Grid.Row="2" Grid.Column="3" Style="{StaticResource OverlayButtonStyle}" ContentTemplate="{StaticResource GlyphDocRight}" />
+                                    <ContentControl x:Name="PART_DocumentPaneFullDropTargetBottom" Grid.Row="3" Grid.Column="2" Style="{StaticResource OverlayButtonStyle}" ContentTemplate="{StaticResource GlyphDocBottom}" />
+                                    <ContentControl x:Name="PART_DocumentPaneFullDropTargetLeft" Grid.Row="2" Grid.Column="1" Style="{StaticResource OverlayButtonStyle}" ContentTemplate="{StaticResource GlyphDocLeft}" />
+                                    <ContentControl x:Name="PART_DocumentPaneFullDropTargetInto" Grid.Row="2" Grid.Column="2" Style="{StaticResource OverlayButtonStyle}" ContentTemplate="{StaticResource GlyphDocInto}" />
+                                </Grid>
+                            </Grid>
+                        </Grid>
+                    </Canvas>
+                    <ControlTemplate.Triggers>
+                        <!-- An empty pane accepts only the center drop target. -->
+                        <MultiTrigger>
+                            <MultiTrigger.Conditions>
+                                <Condition SourceName="PART_DocumentPaneDropTargetLeft" Property="Visibility" Value="Hidden" />
+                                <Condition SourceName="PART_DocumentPaneDropTargetRight" Property="Visibility" Value="Hidden" />
+                                <Condition SourceName="PART_DocumentPaneDropTargetTop" Property="Visibility" Value="Hidden" />
+                                <Condition SourceName="PART_DocumentPaneDropTargetBottom" Property="Visibility" Value="Hidden" />
+                            </MultiTrigger.Conditions>
+                            <Setter TargetName="DocumentCross" Property="Visibility" Value="Hidden" />
+                        </MultiTrigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+</ResourceDictionary>

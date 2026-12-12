@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="Dentron.Ui/Dentron.Ui.csproj" Id="2bafd356-8055-426b-9659-69d57df18fcc" />
+  <Project Path="Dentron/Dentron.csproj" />
+</Solution>

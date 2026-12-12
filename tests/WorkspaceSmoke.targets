@@ -1,0 +1,7 @@
+<Project>
+  <!-- Build in a separate configuration, replacing the production startup and database path. -->
+  <ItemGroup Condition="'$(Configuration)' == 'Smoke' and '$(AssemblyName)' == 'Dentron'">
+    <Compile Remove="App.xaml.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)WorkspaceSmoke.cs" />
+  </ItemGroup>
+</Project>

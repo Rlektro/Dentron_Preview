@@ -1,0 +1,12 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <ResourceDictionary.MergedDictionaries>
+        <ResourceDictionary Source="/Dentron.Ui;component/Styles/Buttons.xaml"/>
+        <ResourceDictionary Source="/Dentron.Ui;component/Styles/RadioButtons.xaml"/>
+        <ResourceDictionary Source="Styles/GridSplitters.xaml"/>
+        <ResourceDictionary Source="Styles/Tables.xaml"/>
+        <ResourceDictionary Source="Styles/TextBoxes.xaml"/>
+        <ResourceDictionary Source="Styles/CheckBoxes.xaml"/>
+        <ResourceDictionary Source="Styles/Selectors.xaml"/>
+    </ResourceDictionary.MergedDictionaries>
+</ResourceDictionary>

@@ -1,0 +1,103 @@
+<UserControl x:Class="Dentron.Catalogs.CatalogsView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             Loaded="OnLoaded">
+    <UserControl.Resources>
+        <Style TargetType="Button" BasedOn="{StaticResource DentronUi.Button}">
+            <Setter Property="Padding" Value="12,5"/>
+            <Setter Property="Margin" Value="0,0,6,4"/>
+            <Setter Property="MinHeight" Value="30"/>
+        </Style>
+        <Style TargetType="TextBox" BasedOn="{StaticResource DentronUi.TextBox}">
+            <Setter Property="Padding" Value="6,4"/>
+            <Setter Property="Margin" Value="0,0,8,5"/>
+            <Setter Property="MinHeight" Value="30"/>
+        </Style>
+        <Style x:Key="SelectedAction" TargetType="Button" BasedOn="{StaticResource {x:Type Button}}">
+            <Style.Triggers>
+                <DataTrigger Binding="{Binding Selected}" Value="{x:Null}">
+                    <Setter Property="IsEnabled" Value="False"/>
+                </DataTrigger>
+            </Style.Triggers>
+        </Style>
+    </UserControl.Resources>
+
+    <Grid Margin="12">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <WrapPanel IsEnabled="{Binding CanBrowse}" Margin="0,0,0,6">
+            <Button Content="Добавить" Command="{Binding AddCommand}"
+                    Style="{StaticResource DentronUi.AccentButton}" Padding="14,5" Margin="0,0,8,5"/>
+            <Button Content="Изменить" Command="{Binding EditCommand}" Style="{StaticResource SelectedAction}"/>
+            <Button Content="{Binding ArchiveLabel}" Command="{Binding ToggleArchiveCommand}"
+                    Style="{StaticResource SelectedAction}"
+                    Visibility="{Binding CanArchive, Converter={StaticResource BooleanToVisibilityConverter}}"/>
+            <Button Content="Обновить" Command="{Binding LoadCommand}"/>
+        </WrapPanel>
+
+        <WrapPanel Grid.Row="1" IsEnabled="{Binding CanBrowse}" Margin="0,0,0,6">
+            <TextBlock Text="Поиск" VerticalAlignment="Center" Margin="0,0,8,5"/>
+            <TextBox Width="210" Text="{Binding Search, UpdateSourceTrigger=PropertyChanged}"/>
+            <CheckBox Content="Архив" IsChecked="{Binding ShowArchived}" VerticalAlignment="Center"
+                      Visibility="{Binding CanArchive, Converter={StaticResource BooleanToVisibilityConverter}}"/>
+        </WrapPanel>
+
+        <Border Grid.Row="2" Background="{DynamicResource DentronUi.Background.Shade2}"
+                CornerRadius="6" Padding="12" Margin="0,0,0,10"
+                Visibility="{Binding IsEditing, Converter={StaticResource BooleanToVisibilityConverter}}">
+            <StackPanel>
+                <StackPanel.Style>
+                    <Style TargetType="StackPanel">
+                        <Style.Triggers>
+                            <DataTrigger Binding="{Binding IsBusy}" Value="True">
+                                <Setter Property="IsEnabled" Value="False"/>
+                            </DataTrigger>
+                        </Style.Triggers>
+                    </Style>
+                </StackPanel.Style>
+                <TextBlock Text="{Binding EditorTitle}" FontWeight="SemiBold" Margin="0,0,0,8"/>
+                <WrapPanel>
+                    <StackPanel>
+                        <TextBlock Text="{Binding NameLabel}"/>
+                        <TextBox Width="240" Text="{Binding Name, UpdateSourceTrigger=PropertyChanged}"/>
+                    </StackPanel>
+                    <StackPanel Visibility="{Binding HasAmount, Converter={StaticResource BooleanToVisibilityConverter}}">
+                        <TextBlock Text="{Binding AmountLabel}"/>
+                        <TextBox Width="130" Text="{Binding Amount, UpdateSourceTrigger=PropertyChanged}"/>
+                    </StackPanel>
+                    <StackPanel Visibility="{Binding IsWork, Converter={StaticResource BooleanToVisibilityConverter}}">
+                        <TextBlock Text="Метка"/>
+                        <TextBox Width="140" Text="{Binding Tag, UpdateSourceTrigger=PropertyChanged}"/>
+                    </StackPanel>
+                </WrapPanel>
+                <StackPanel Orientation="Horizontal" Margin="0,5,0,0">
+                    <Button Content="Сохранить" Command="{Binding SaveCommand}"/>
+                    <Button Content="Отмена" Command="{Binding CancelCommand}"/>
+                </StackPanel>
+            </StackPanel>
+        </Border>
+
+        <DataGrid x:Name="Table" Grid.Row="3" ItemsSource="{Binding Rows}"
+                  SelectedItem="{Binding Selected, Mode=TwoWay}"
+                  Style="{StaticResource DentronUi.ReadOnlyTable}" IsEnabled="{Binding CanBrowse}">
+            <DataGrid.Columns>
+                <DataGridTextColumn x:Name="NameColumn" Binding="{Binding Name}" Width="*" MinWidth="140"/>
+                <DataGridTextColumn x:Name="DiscountColumn" Header="Скидка, %" Width="115"
+                                    Binding="{Binding DefaultDiscount, StringFormat=N2}"/>
+                <DataGridTextColumn x:Name="TagColumn" Header="Метка" Width="140" Binding="{Binding Tag}"/>
+                <DataGridTextColumn x:Name="PriceColumn" Header="Цена, ₽" Width="130"
+                                    Binding="{Binding Price, StringFormat=N2}"/>
+            </DataGrid.Columns>
+        </DataGrid>
+        <WrapPanel Grid.Row="4" Margin="0,8,0,0">
+            <TextBlock Text="{Binding Rows.Count, StringFormat='Записей — {0}'}"/>
+            <TextBlock Text="{Binding Error}" Foreground="{DynamicResource DentronUi.Error}" Margin="12,0" TextWrapping="Wrap"/>
+        </WrapPanel>
+    </Grid>
+</UserControl>

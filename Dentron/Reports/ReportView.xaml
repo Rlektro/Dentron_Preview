@@ -1,0 +1,27 @@
+<UserControl x:Class="Dentron.Reports.ReportView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" Language="ru-RU">
+    <DockPanel Margin="14">
+        <WrapPanel DockPanel.Dock="Top">
+            <StackPanel Margin="0,0,8,6">
+                <TextBlock Text="Дата наряда с" Margin="0,0,0,4"/>
+                <DatePicker Width="135" Height="32" SelectedDate="{Binding FromDate}"/>
+            </StackPanel>
+            <StackPanel Margin="0,0,8,6">
+                <TextBlock Text="По" Margin="0,0,0,4"/>
+                <DatePicker Width="135" Height="32" SelectedDate="{Binding ToDate}"/>
+            </StackPanel>
+            <Button Content="Сформировать" Command="{Binding LoadCommand}" Height="32" Padding="12,4" VerticalAlignment="Bottom" Margin="0,0,8,6" Style="{StaticResource DentronUi.AccentButton}"/>
+        </WrapPanel>
+        <TextBlock DockPanel.Dock="Top" Text="{Binding Summary}" TextWrapping="Wrap" FontWeight="SemiBold" Margin="0,10,0,16"/>
+        <DataGrid ItemsSource="{Binding Rows}" Style="{StaticResource DentronUi.ReadOnlyTable}">
+            <DataGrid.Columns>
+                <DataGridTextColumn Header="Заказчик" Binding="{Binding Client}" Width="*"/>
+                <DataGridTextColumn Header="Всего" Binding="{Binding Count}" Width="80"/>
+                <DataGridTextColumn Header="Активные" Binding="{Binding Active}" Width="100"/>
+                <DataGridTextColumn Header="Закрытые" Binding="{Binding Closed}" Width="100"/>
+                <DataGridTextColumn Header="Стоимость, ₽" Binding="{Binding Total, StringFormat='{}{0:N2}'}" Width="155"/>
+            </DataGrid.Columns>
+        </DataGrid>
+    </DockPanel>
+</UserControl>
